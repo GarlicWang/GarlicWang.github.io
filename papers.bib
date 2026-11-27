@@ -1,0 +1,82 @@
+% One entry per paper, newest first. build.py turns this file into the
+% publication lists on the site. Besides the usual BibTeX fields it reads:
+%
+%   selected = {true} puts the paper under "Selected Publications" (with a
+%              figure); everything else goes under "Other Publications"
+%   figure   = file name inside assets/pubs/ (png, jpg, gif, svg, mp4 or webm).
+%              Only used for selected papers.
+%   summary  = one sentence shown under the links (selected papers only)
+%   venue    = short venue name shown in the badge, e.g. {NeurIPS}
+%   status   = use instead of venue for unpublished work, e.g. {Under review}
+%   arxiv / biorxiv / code / project / url = links
+%
+% Mark equal contribution with a * after the name.
+
+@article{hou2026koopmantps,
+  title    = {Transition Path Sampling Using Koopman Operators and Exit-Time Optimal Control},
+  author   = {Boya Hou* and Yu-Hsiang Wang* and Siddharth Ambekar and Maxim Raginsky and Olgica Milenkovic},
+  year     = {2026},
+  status   = {Under review},
+  selected = {true},
+  summary  = {Casts transition path sampling as exit-time stochastic optimal control with Koopman operators, so a single learned spectral object samples transitions between all pairs of metastable states.},
+  arxiv    = {2610.10054}
+}
+
+@misc{liu2026lastps,
+  title    = {Stochastic Control Policies for Robust Molecular Transition Path Sampling},
+  author   = {Jingqian Liu and Yu-Hsiang Wang and Yanru Qu and Ge Liu},
+  year     = {2026},
+  status   = {Under review},
+  summary  = {Stochastic control policies with probabilistic bias fields that make molecular transition path sampling less sensitive to initialization.},
+  arxiv    = {2608.13800}
+}
+
+@article{nguyen2026abl,
+  title    = {Subtyping Abl Kinase Inhibitor Binding Modes with Machine-Learning-Enabled Super Resolution Single-Molecule Nanopore Tweezers},
+  author   = {Ly Nguyen and Yu-Hsiang Wang and Joshua Foster and David DeCoeur and Lan Nguyen and Bryant Wu and Olgica Milenkovic and Min Chen},
+  year     = {2026},
+  status   = {Under review},
+  summary  = {A machine-learning framework built on wavelet features that classifies Abl kinase inhibitor binding types from single-molecule nanopore tweezer recordings.},
+  biorxiv  = {https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1}
+}
+
+@article{wang2025waveletdiff,
+  title    = {WaveletDiff: Multilevel Wavelet Diffusion For Time Series Generation},
+  author   = {Yu-Hsiang Wang and Olgica Milenkovic},
+  year     = {2026},
+  venue    = {TMLR},
+  selected = {true},
+  summary  = {A multiresolution diffusion model that generates time series directly in the wavelet domain.},
+  arxiv    = {2510.11839},
+  code     = {https://github.com/GarlicWang/WaveletDiff/}
+}
+
+@article{niu2025dmol,
+  title    = {DMol: A Schedule-Driven Diffusion Model for Highly Efficient and Versatile Molecule Generation},
+  author   = {Peizhi Niu and Yu-Hsiang Wang and Vishal Rana and Chetan Rupakheti and Abhishek Pandey and Olgica Milenkovic},
+  year     = {2025},
+  venue    = {NeurIPS},
+  selected = {true},
+  summary  = {A schedule-driven graph diffusion model for efficient and versatile molecule generation.},
+  arxiv    = {2504.06312},
+  code     = {https://github.com/liekon/Discrete-Graph-Generation}
+}
+
+@article{hong2025thegau,
+  title    = {THeGAU: Type-Aware Heterogeneous Graph Autoencoder and Augmentation},
+  author   = {Ming-Yi Hong and Miao-Chen Chiang and Youchen Teng and Yu-Hsiang Wang and Chih-Yu Wang and Che Lin},
+  year     = {2025},
+  status   = {Preprint},
+  summary  = {A type-aware autoencoder and augmentation method for heterogeneous graph neural networks.},
+  arxiv    = {2512.10589}
+}
+
+@article{wang2024clue,
+  title    = {CLUE: Concept-Level Uncertainty Estimation for Large Language Models},
+  author   = {Yu-Hsiang Wang and Andrew Bai and Che-Ping Tsai and Cho-Jui Hsieh},
+  year     = {2024},
+  venue    = {NeurIPS SFLLM Workshop},
+  selected = {true},
+  summary  = {Estimates the uncertainty of a language model's output at the level of individual concepts instead of whole sequences.},
+  arxiv    = {2409.03021}
+}

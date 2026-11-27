@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yu-Hsiang (Shane) Wang</title>
+<meta name="description" content="Yu-Hsiang (Shane) Wang is a Ph.D. candidate in Electrical & Computer Engineering at UIUC working on generative models and rare-event sampling.">
+<meta name="author" content="Yu-Hsiang Wang">
+<link rel="canonical" href="https://garlicwang.github.io/">
+<link rel="icon" href="assets/img/favicon.png">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Yu-Hsiang (Shane) Wang">
+<meta property="og:description" content="Ph.D. candidate at UIUC working on generative models and rare-event sampling.">
+<meta property="og:url" content="https://garlicwang.github.io/">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; src: url(assets/fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(assets/fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "IBM Plex Sans"; src: url(assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+:root {
+  --ink: #17212B;
+  --slate: #5A6876;
+  --line: #DDE3E9;
+  --wash: #F1F4F8;
+  --indigo: #3A41A3;
+  --teal: #1E8C8A;
+  --saffron: #E8A320;
+  --display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
+  --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--text); }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--indigo); text-decoration: none; }
+a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+:focus-visible { outline: 2.5px solid var(--saffron); outline-offset: 3px; border-radius: 3px; }
+strong { font-weight: 600; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 5; }
+.skip:focus { left: 8px; }
+
+.page { max-width: 1140px; margin: 0 auto; padding: 56px 32px 40px; display: grid; grid-template-columns: 248px minmax(0, 1fr); column-gap: 72px; align-items: start; }
+
+/* ------------------------------------------------------------- sidebar */
+.side { position: sticky; top: 40px; }
+.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.side h1 { font: 600 30px/1.1 var(--display); letter-spacing: -0.02em; margin: 22px 0 10px; }
+.side h1 .aka { font-weight: 400; color: var(--slate); }
+.role { margin: 0; color: var(--slate); font-size: 14.5px; line-height: 1.5; }
+.contact { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+.contact li + li { margin-top: 5px; }
+.toc { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 5px; font-size: 15px; }
+.toc a { color: var(--ink); }
+.toc a:hover { color: var(--indigo); }
+
+/* ---------------------------------------------------------------- main */
+main { max-width: 760px; }
+section { margin-top: 56px; }
+main > section:first-child { margin-top: 0; }
+h2 { font: 600 24px/1.2 var(--display); letter-spacing: -0.015em; margin: 0 0 18px; }
+h3.sub { font: 600 15px/1.4 var(--text); color: var(--slate); margin: 26px 0 10px; }
+h2 + h3.sub { margin-top: 0; }
+p { margin: 0 0 14px; max-width: 640px; }
+.lead { font-size: 19px; line-height: 1.5; max-width: 680px; }
+
+.dated li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 20px; padding: 7px 0; }
+.dated time { color: var(--slate); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.dated.wide li { grid-template-columns: 116px minmax(0, 1fr); }
+
+/* -------------------------------------------------------- publications */
+.pub { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+.pub + .pub { margin-top: 30px; }
+.pub-plain { grid-template-columns: 1fr; }
+.pub-plain + .pub-plain { margin-top: 22px; }
+.pub-plain h3 { font-size: 16px; margin-top: 0; }
+.pub-plain .pub-meta { margin-bottom: 0; }
+.pub-fig { display: block; aspect-ratio: 8 / 5; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pub-fig img, .pub-fig video { width: 100%; height: 100%; object-fit: contain; }
+.pub h3 { font: 600 17px/1.35 var(--text); margin: -2px 0 6px; }
+.pub h3 a { color: var(--ink); }
+.pub h3 a:hover { color: var(--indigo); }
+.pub-authors { font-size: 14.5px; color: var(--slate); margin-bottom: 9px; line-height: 1.5; }
+.pub-authors strong { color: var(--ink); }
+.eq { color: var(--saffron); font-weight: 600; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; font-size: 14px; }
+.venue { font-weight: 600; font-size: 13px; line-height: 1; color: var(--indigo); background: #ECEDF8; border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
+.venue-pending { color: var(--slate); background: var(--wash); font-weight: 500; }
+.pub-links { display: inline-flex; gap: 14px; font-weight: 500; }
+.pub-sum { font-size: 14.5px; line-height: 1.55; margin: 0; }
+.pub-note { margin: 22px 0 0; font-size: 13.5px; color: var(--slate); }
+
+footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--slate); font-size: 13.5px; }
+footer p { margin: 0; }
+
+/* -------------------------------------------------------------- narrow */
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; padding: 28px 20px 32px; }
+  .side { position: static; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; align-items: center; margin-bottom: 28px; }
+  .side h1 { font-size: 26px; margin: 0 0 6px; }
+  .contact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .contact li + li { margin-top: 0; }
+  .toc { display: none; }
+  section { margin-top: 44px; }
+}
+@media (max-width: 600px) {
+  .lead { font-size: 17.5px; }
+  .pub { grid-template-columns: 1fr; row-gap: 14px; }
+  .pub + .pub { margin-top: 38px; }
+  .dated li, .dated.wide li { grid-template-columns: 1fr; row-gap: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+@media print {
+  .toc, .skip { display: none; }
+  .side { position: static; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page">
+
+  <header class="side">
+    <img class="portrait" src="assets/img/shane.jpg" alt="Portrait of Yu-Hsiang Wang on the UIUC campus" width="560" height="700">
+    <div class="side-id">
+      <h1>Yu-Hsiang <span class="aka">(Shane)</span> Wang</h1>
+      <p class="role">Ph.D. candidate in Electrical &amp; Computer Engineering, University of Illinois Urbana-Champaign</p>
+    </div>
+    <ul class="contact">
+      <li><a id="email" data-user="yw121" data-host="illinois.edu" href="#">yw121 at illinois.edu</a></li>
+      <li><a href="https://scholar.google.com/citations?user=vP0NlfQAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/GarlicWang">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/shanewang0817">LinkedIn</a></li>
+      <li><a href="assets/pdf/CV.pdf">CV (PDF)</a></li>
+    </ul>
+    <nav class="toc" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#publications">Publications</a>
+      <a href="#background">Background</a>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section id="about">
+      <h2>About</h2>
+      <p class="lead">I'm a Ph.D. candidate in Electrical &amp; Computer Engineering at the University of Illinois Urbana-Champaign, where I work with Prof. <a href="https://scholar.google.com/citations?user=G4LSqL8AAAAJ">Olgica Milenkovic</a>.</p>
+      <p>My research focuses on generative models across diverse data modalities, including time series, graphs, and images. More recently, I have been working on rare event sampling, with applications such as transition path sampling in molecular dynamics.</p>
+      <p>Previously, I obtained my bachelor's degree in Electrical Engineering at National Taiwan University.</p>
+    </section>
+
+
+    <section id="publications">
+      <h2>Selected Publications</h2>
+      <div class="pubs">
+<article class="pub" id="hou2026koopmantps">
+  <div class="pub-fig" aria-hidden="true"></div>
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2610.10054">Transition Path Sampling Using Koopman Operators and Exit-Time Optimal Control</a></h3>
+    <p class="pub-authors">Boya Hou<span class="eq">*</span>, <strong>Yu-Hsiang Wang</strong><span class="eq">*</span>, Siddharth Ambekar, Maxim Raginsky, Olgica Milenkovic</p>
+    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.10054">arXiv</a></span></p>
+    <p class="pub-sum">Casts transition path sampling as exit-time stochastic optimal control with Koopman operators, so a single learned spectral object samples transitions between all pairs of metastable states.</p>
+  </div>
+</article>
+<article class="pub" id="wang2025waveletdiff">
+  <div class="pub-fig" aria-hidden="true"></div>
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2510.11839">WaveletDiff: Multilevel Wavelet Diffusion For Time Series Generation</a></h3>
+    <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Olgica Milenkovic</p>
+    <p class="pub-meta"><span class="venue">TMLR 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2510.11839">arXiv</a><a href="https://github.com/GarlicWang/WaveletDiff/">Code</a></span></p>
+    <p class="pub-sum">A multiresolution diffusion model that generates time series directly in the wavelet domain.</p>
+  </div>
+</article>
+<article class="pub" id="niu2025dmol">
+  <div class="pub-fig" aria-hidden="true"></div>
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2504.06312">DMol: A Schedule-Driven Diffusion Model for Highly Efficient and Versatile Molecule Generation</a></h3>
+    <p class="pub-authors">Peizhi Niu, <strong>Yu-Hsiang Wang</strong>, Vishal Rana, Chetan Rupakheti, Abhishek Pandey, Olgica Milenkovic</p>
+    <p class="pub-meta"><span class="venue">NeurIPS 2025</span><span class="pub-links"><a href="https://arxiv.org/abs/2504.06312">arXiv</a><a href="https://github.com/liekon/Discrete-Graph-Generation">Code</a></span></p>
+    <p class="pub-sum">A schedule-driven graph diffusion model for efficient and versatile molecule generation.</p>
+  </div>
+</article>
+<article class="pub" id="wang2024clue">
+  <div class="pub-fig" aria-hidden="true"></div>
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2409.03021">CLUE: Concept-Level Uncertainty Estimation for Large Language Models</a></h3>
+    <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Andrew Bai, Che-Ping Tsai, Cho-Jui Hsieh</p>
+    <p class="pub-meta"><span class="venue">NeurIPS SFLLM Workshop 2024</span><span class="pub-links"><a href="https://arxiv.org/abs/2409.03021">arXiv</a></span></p>
+    <p class="pub-sum">Estimates the uncertainty of a language model&#x27;s output at the level of individual concepts instead of whole sequences.</p>
+  </div>
+</article>
+</div>
+<p class="pub-note"><span class="eq">*</span> Equal contribution</p>
+    </section>
+
+    <!-- other:start -->
+    <section id="other-publications">
+      <h2>Other Publications</h2>
+      <div class="pubs">
+<article class="pub pub-plain" id="liu2026lastps">
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2608.13800">Stochastic Control Policies for Robust Molecular Transition Path Sampling</a></h3>
+    <p class="pub-authors">Jingqian Liu, <strong>Yu-Hsiang Wang</strong>, Yanru Qu, Ge Liu</p>
+    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2608.13800">arXiv</a></span></p>
+  </div>
+</article>
+<article class="pub pub-plain" id="nguyen2026abl">
+  <div class="pub-body">
+    <h3><a href="https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1">Subtyping Abl Kinase Inhibitor Binding Modes with Machine-Learning-Enabled Super Resolution Single-Molecule Nanopore Tweezers</a></h3>
+    <p class="pub-authors">Ly Nguyen, <strong>Yu-Hsiang Wang</strong>, Joshua Foster, David DeCoeur, Lan Nguyen, Bryant Wu, Olgica Milenkovic, Min Chen</p>
+    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1">bioRxiv</a></span></p>
+  </div>
+</article>
+<article class="pub pub-plain" id="hong2025thegau">
+  <div class="pub-body">
+    <h3><a href="https://arxiv.org/abs/2512.10589">THeGAU: Type-Aware Heterogeneous Graph Autoencoder and Augmentation</a></h3>
+    <p class="pub-authors">Ming-Yi Hong, Miao-Chen Chiang, Youchen Teng, <strong>Yu-Hsiang Wang</strong>, Chih-Yu Wang, Che Lin</p>
+    <p class="pub-meta"><span class="venue venue-pending">Preprint</span><span class="pub-links"><a href="https://arxiv.org/abs/2512.10589">arXiv</a></span></p>
+  </div>
+</article>
+</div>
+
+    </section>
+    <!-- other:end -->
+
+    <section id="background">
+      <h2>Background</h2>
+      <h3 class="sub">Education and research</h3>
+      <ul class="dated wide">
+        <li><time>2024 – now</time><span><strong>University of Illinois Urbana-Champaign</strong><br>Ph.D. in Electrical &amp; Computer Engineering, advised by Prof. Olgica Milenkovic</span></li>
+        <li><time>Summer 2023</time><span><strong>University of California, Los Angeles</strong><br>Research assistant with Prof. Cho-Jui Hsieh, working on uncertainty estimation for large language models</span></li>
+        <li><time>2019 – 2024</time><span><strong>National Taiwan University</strong><br>B.S. in Electrical Engineering</span></li>
+      </ul>
+      <h3 class="sub">Teaching</h3>
+      <ul class="dated wide">
+        <li><time>Fall 2025</time><span>Teaching assistant, ECE 313: Probability with Engineering Applications, UIUC</span></li>
+      </ul>
+      <h3 class="sub">Honors</h3>
+      <ul class="dated wide">
+        <li><time>2026</time><span>Best Presentation Award, CSL Student Conference</span></li>
+        <li><time>2023 – 2024</time><span>Research Grant for College Students, National Science and Technology Council (Taiwan)</span></li>
+        <li><time>2020</time><span>Dean's List Award, Department of Electrical Engineering, National Taiwan University</span></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© Yu-Hsiang Wang. Last updated November 2026.</p>
+    </footer>
+  </main>
+</div>
+<script>
+(function () {
+  // Email link is assembled here so the address is not in the page source as plain text.
+  var mail = document.getElementById("email");
+  if (mail) {
+    var addr = mail.dataset.user + "@" + mail.dataset.host;
+    mail.href = "mailto:" + addr;
+    mail.textContent = addr;
+  }
+})();
+
+</script>
+</body>
+</html>
