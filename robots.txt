@@ -1,4 +1,0 @@
-User-agent: *
-Disallow:
-
-Sitemap: https://garlicwang.github.io/sitemap.xml
