@@ -35,7 +35,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .side { position: sticky; top: 40px; }
 .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
 .side h1 { font: 600 30px/1.1 var(--display); letter-spacing: -0.02em; margin: 22px 0 10px; }
-.side h1 .aka { font-weight: 400; color: var(--slate); }
 .role { margin: 0; color: var(--slate); font-size: 14.5px; line-height: 1.5; }
 .contact { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
 .contact li + li { margin-top: 5px; }
@@ -65,6 +64,7 @@ p { margin: 0 0 14px; max-width: 640px; }
 .pub-plain h3 { font-size: 16px; margin-top: 0; }
 .pub-plain .pub-meta { margin-bottom: 0; }
 .pub-fig { display: block; aspect-ratio: 8 / 5; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pub-fig-filled { background: #fff; padding: 6px; }
 .pub-fig img, .pub-fig video { width: 100%; height: 100%; object-fit: contain; }
 .pub h3 { font: 600 17px/1.35 var(--text); margin: -2px 0 6px; }
 .pub h3 a { color: var(--ink); }

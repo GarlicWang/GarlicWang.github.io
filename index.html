@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yu-Hsiang (Shane) Wang</title>
-<meta name="description" content="Yu-Hsiang (Shane) Wang is a Ph.D. candidate in Electrical & Computer Engineering at UIUC working on generative models and rare-event sampling.">
+<title>Yu-Hsiang Wang</title>
+<meta name="description" content="Yu-Hsiang Wang is a Ph.D. candidate in Electrical & Computer Engineering at UIUC working on generative models and rare-event sampling.">
 <meta name="author" content="Yu-Hsiang Wang">
 <link rel="canonical" href="https://garlicwang.github.io/">
 <link rel="icon" href="assets/img/favicon.png">
 <meta property="og:type" content="profile">
-<meta property="og:title" content="Yu-Hsiang (Shane) Wang">
+<meta property="og:title" content="Yu-Hsiang Wang">
 <meta property="og:description" content="Ph.D. candidate at UIUC working on generative models and rare-event sampling.">
 <meta property="og:url" content="https://garlicwang.github.io/">
 <style>
@@ -50,7 +50,6 @@ ul { list-style: none; margin: 0; padding: 0; }
 .side { position: sticky; top: 40px; }
 .portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
 .side h1 { font: 600 30px/1.1 var(--display); letter-spacing: -0.02em; margin: 22px 0 10px; }
-.side h1 .aka { font-weight: 400; color: var(--slate); }
 .role { margin: 0; color: var(--slate); font-size: 14.5px; line-height: 1.5; }
 .contact { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
 .contact li + li { margin-top: 5px; }
@@ -80,6 +79,7 @@ p { margin: 0 0 14px; max-width: 640px; }
 .pub-plain h3 { font-size: 16px; margin-top: 0; }
 .pub-plain .pub-meta { margin-bottom: 0; }
 .pub-fig { display: block; aspect-ratio: 8 / 5; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pub-fig-filled { background: #fff; padding: 6px; }
 .pub-fig img, .pub-fig video { width: 100%; height: 100%; object-fit: contain; }
 .pub h3 { font: 600 17px/1.35 var(--text); margin: -2px 0 6px; }
 .pub h3 a { color: var(--ink); }
@@ -130,7 +130,7 @@ footer p { margin: 0; }
   <header class="side">
     <img class="portrait" src="assets/img/shane.jpg" alt="Portrait of Yu-Hsiang Wang on the UIUC campus" width="560" height="700">
     <div class="side-id">
-      <h1>Yu-Hsiang <span class="aka">(Shane)</span> Wang</h1>
+      <h1>Yu-Hsiang Wang</h1>
       <p class="role">Ph.D. candidate in Electrical &amp; Computer Engineering, University of Illinois Urbana-Champaign</p>
     </div>
     <ul class="contact">
@@ -160,6 +160,15 @@ footer p { margin: 0; }
     <section id="publications">
       <h2>Selected Publications</h2>
       <div class="pubs">
+<article class="pub" id="wang2026noiseschedule">
+  <div class="pub-fig" aria-hidden="true"></div>
+  <div class="pub-body">
+    <h3>Wavelet-Guided Per-Pixel Noise Schedules for Few-Step Diffusion Sampling</h3>
+    <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Olgica Milenkovic</p>
+    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"></span></p>
+    <p class="pub-sum">A training-free, wavelet-guided noise schedule that adapts the noise level of each pixel to its local spectral content, improving few-step diffusion sampling.</p>
+  </div>
+</article>
 <article class="pub" id="hou2026koopmantps">
   <div class="pub-fig" aria-hidden="true"></div>
   <div class="pub-body">
@@ -170,7 +179,7 @@ footer p { margin: 0; }
   </div>
 </article>
 <article class="pub" id="wang2025waveletdiff">
-  <div class="pub-fig" aria-hidden="true"></div>
+  <a class="pub-fig pub-fig-filled" href="https://arxiv.org/abs/2510.11839" tabindex="-1" aria-hidden="true"><img src="assets/pubs/waveletdiff.png" alt="Figure from WaveletDiff" loading="lazy"></a>
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2510.11839">WaveletDiff: Multilevel Wavelet Diffusion For Time Series Generation</a></h3>
     <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Olgica Milenkovic</p>
@@ -179,7 +188,7 @@ footer p { margin: 0; }
   </div>
 </article>
 <article class="pub" id="niu2025dmol">
-  <div class="pub-fig" aria-hidden="true"></div>
+  <a class="pub-fig pub-fig-filled" href="https://arxiv.org/abs/2504.06312" tabindex="-1" aria-hidden="true"><img src="assets/pubs/dmol.png" alt="Figure from DMol" loading="lazy"></a>
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2504.06312">DMol: A Schedule-Driven Diffusion Model for Highly Efficient and Versatile Molecule Generation</a></h3>
     <p class="pub-authors">Peizhi Niu, <strong>Yu-Hsiang Wang</strong>, Vishal Rana, Chetan Rupakheti, Abhishek Pandey, Olgica Milenkovic</p>
@@ -188,7 +197,7 @@ footer p { margin: 0; }
   </div>
 </article>
 <article class="pub" id="wang2024clue">
-  <div class="pub-fig" aria-hidden="true"></div>
+  <a class="pub-fig pub-fig-filled" href="https://arxiv.org/abs/2409.03021" tabindex="-1" aria-hidden="true"><img src="assets/pubs/clue.png" alt="Figure from CLUE" loading="lazy"></a>
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2409.03021">CLUE: Concept-Level Uncertainty Estimation for Large Language Models</a></h3>
     <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Andrew Bai, Che-Ping Tsai, Cho-Jui Hsieh</p>
@@ -232,21 +241,15 @@ footer p { margin: 0; }
 
     <section id="background">
       <h2>Background</h2>
-      <h3 class="sub">Education and research</h3>
+      <h3 class="sub">Education</h3>
       <ul class="dated wide">
         <li><time>2024 – now</time><span><strong>University of Illinois Urbana-Champaign</strong><br>Ph.D. in Electrical &amp; Computer Engineering, advised by Prof. Olgica Milenkovic</span></li>
-        <li><time>Summer 2023</time><span><strong>University of California, Los Angeles</strong><br>Research assistant with Prof. Cho-Jui Hsieh, working on uncertainty estimation for large language models</span></li>
         <li><time>2019 – 2024</time><span><strong>National Taiwan University</strong><br>B.S. in Electrical Engineering</span></li>
       </ul>
       <h3 class="sub">Teaching</h3>
       <ul class="dated wide">
+        <li><time>Fall 2026</time><span>Teaching assistant, ECE 110: Introduction to Electronics, UIUC</span></li>
         <li><time>Fall 2025</time><span>Teaching assistant, ECE 313: Probability with Engineering Applications, UIUC</span></li>
-      </ul>
-      <h3 class="sub">Honors</h3>
-      <ul class="dated wide">
-        <li><time>2026</time><span>Best Presentation Award, CSL Student Conference</span></li>
-        <li><time>2023 – 2024</time><span>Research Grant for College Students, National Science and Technology Council (Taiwan)</span></li>
-        <li><time>2020</time><span>Dean's List Award, Department of Electrical Engineering, National Taiwan University</span></li>
       </ul>
     </section>
 

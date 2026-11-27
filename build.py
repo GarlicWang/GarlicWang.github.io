@@ -16,7 +16,9 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 ME = "Yu-Hsiang Wang"
-SHOW_NEWS = False  # set to True to show the News section (edit the items in template.html)
+# Switches: set to True to show a section, False to hide it. The items are in template.html.
+SHOW_NEWS = False
+SHOW_HONORS = False
 LINKS = ("arxiv", "biorxiv", "url", "project", "code", "video", "slides", "poster")
 LINK_LABELS = {"arxiv": "arXiv", "biorxiv": "bioRxiv", "url": "Paper", "project": "Project page",
                "code": "Code", "video": "Video", "slides": "Slides", "poster": "Poster"}
@@ -83,12 +85,15 @@ def figure_html(e, href):
         media = f'<video src="{src}" autoplay muted loop playsinline aria-label="{alt}"></video>'
     else:
         media = f'<img src="{src}" alt="{alt}" loading="lazy">'
-    return f'<a class="pub-fig" href="{esc(href)}" tabindex="-1" aria-hidden="true">{media}</a>'
+    if not href:
+        return f'<div class="pub-fig pub-fig-filled">{media}</div>'
+    return f'<a class="pub-fig pub-fig-filled" href="{esc(href)}" tabindex="-1" aria-hidden="true">{media}</a>'
 
 
 def render_pub(e, selected):
     links = [(k, link_href(k, e[k])) for k in LINKS if e.get(k)]
-    href = links[0][1] if links else "#"
+    href = links[0][1] if links else ""
+    title = f'<a href="{esc(href)}">{esc(e["title"])}</a>' if href else esc(e["title"])
     authors, star = [], False
     for a in re.split(r"\s+and\s+", e["author"]):
         eq = a.endswith("*")
@@ -105,7 +110,7 @@ def render_pub(e, selected):
     figure = f"\n  {figure_html(e, href)}" if selected else ""
     card = (f'<article class="pub{"" if selected else " pub-plain"}" id="{esc(e["key"])}">{figure}\n'
             f'  <div class="pub-body">\n'
-            f'    <h3><a href="{esc(href)}">{esc(e["title"])}</a></h3>\n'
+            f'    <h3>{title}</h3>\n'
             f'    <p class="pub-authors">{", ".join(authors)}</p>\n'
             f'    <p class="pub-meta">{badge}<span class="pub-links">{link_html}</span></p>{summary}\n'
             f'  </div>\n'
@@ -139,8 +144,9 @@ def main():
     page = page.replace("{{other_publications}}", render_list(others, False))
     if not others:
         page = re.sub(r"(?s)[ \t]*<!-- other:start -->.*?<!-- other:end -->\n?", "", page)
-    if not SHOW_NEWS:
-        page = re.sub(r"(?s)[ \t]*<!-- news:start -->.*?<!-- news:end -->\n?", "", page)
+    for name, show in (("news", SHOW_NEWS), ("honors", SHOW_HONORS)):
+        if not show:
+            page = re.sub(rf"(?s)[ \t]*<!-- {name}:start -->.*?<!-- {name}:end -->\n?", "", page)
     page = page.replace("{{updated}}", datetime.date.today().strftime("%B %Y"))
     left = re.findall(r"\{\{\w+\}\}", page)
     if left:

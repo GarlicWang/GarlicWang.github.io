@@ -1,6 +1,6 @@
 # garlicwang.github.io
 
-Personal site of Yu-Hsiang (Shane) Wang. A single static page, no framework.
+Personal site of Yu-Hsiang Wang. A single static page, no framework.
 
 ## How it works
 
@@ -15,8 +15,8 @@ which GitHub Pages serves.
 | --- | --- |
 | Papers, and which ones are selected | `papers.bib` (field reference at the top of the file) |
 | Paper figures | put the file in `assets/pubs/`, then add `figure = {file-name.png}` to the paper in `papers.bib`. Images, GIFs and short `.mp4`/`.webm` loops work. The frame is 8:5 and the figure is fitted inside it without cropping |
-| Bio, news items, background | `template.html` |
-| Show or hide News | `SHOW_NEWS` at the top of `build.py` |
+| Bio, background, teaching, news and honors items | `template.html` |
+| Show or hide News or Honors | `SHOW_NEWS` and `SHOW_HONORS` at the top of `build.py` |
 | CV | replace `assets/pdf/CV.pdf` |
 | Photo | replace `assets/img/shane.jpg` (4:5 portrait) |
 | Colors, fonts, spacing | `style.css` (colors are the variables at the top) |
