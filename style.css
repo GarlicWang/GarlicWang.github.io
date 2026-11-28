@@ -80,10 +80,6 @@ p { margin: 0 0 14px; max-width: 640px; }
 .venue { font-weight: 600; font-size: 13px; line-height: 1; color: var(--badge-ink); background: var(--badge-bg); border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
 .venue-pending { color: var(--slate); background: var(--wash); font-weight: 500; }
 .pub-links { display: inline-flex; gap: 14px; font-weight: 500; margin-left: 6px; }
-.bib-btn { font: inherit; color: var(--indigo); background: none; border: 0; padding: 0; cursor: pointer; }
-.bib-btn:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
-.bib { font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 2px 0 12px; overflow-x: auto; white-space: pre; }
-.pub-plain .bib { margin: 10px 0 0; }
 .pub-sum { font-size: 14.5px; line-height: 1.55; margin: 0; }
 .pub-note { margin: 22px 0 0; font-size: 13.5px; color: var(--slate); }
 
