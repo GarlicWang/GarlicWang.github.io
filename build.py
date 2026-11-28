@@ -101,10 +101,13 @@ def render_pub(e, selected):
         name = a.rstrip("*").strip()
         label = f"<strong>{esc(name)}</strong>" if name == ME else esc(name)
         authors.append(label + ('<span class="eq">*</span>' if eq else ""))
+    badge = ""
     if e.get("venue"):
-        badge = f'<span class="venue">{esc(e["venue"])} {esc(e["year"])}</span>'
-    else:
-        badge = f'<span class="venue venue-pending">{esc(e.get("status", "Preprint"))}</span>'
+        # the year is appended unless the venue text already contains it
+        label = e["venue"] if e["year"] in e["venue"] else e["venue"] + " " + e["year"]
+        badge += f'<span class="venue">{esc(label)}</span>'
+    if e.get("status") or not e.get("venue"):
+        badge += f'<span class="venue venue-pending">{esc(e.get("status", "Preprint"))}</span>'
     link_html = "".join(f'<a href="{esc(h)}">{LINK_LABELS[k]}</a>' for k, h in links)
     summary = f'\n    <p class="pub-sum">{esc(e["summary"])}</p>' if selected and e.get("summary") else ""
     figure = f"\n  {figure_html(e, href)}" if selected else ""

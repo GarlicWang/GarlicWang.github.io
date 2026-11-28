@@ -72,10 +72,10 @@ p { margin: 0 0 14px; max-width: 640px; }
 .pub-authors { font-size: 14.5px; color: var(--slate); margin-bottom: 9px; line-height: 1.5; }
 .pub-authors strong { color: var(--ink); }
 .eq { color: var(--saffron); font-weight: 600; }
-.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 8px; font-size: 14px; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; font-size: 14px; }
 .venue { font-weight: 600; font-size: 13px; line-height: 1; color: var(--indigo); background: #ECEDF8; border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
 .venue-pending { color: var(--slate); background: var(--wash); font-weight: 500; }
-.pub-links { display: inline-flex; gap: 14px; font-weight: 500; }
+.pub-links { display: inline-flex; gap: 14px; font-weight: 500; margin-left: 6px; }
 .pub-sum { font-size: 14.5px; line-height: 1.55; margin: 0; }
 .pub-note { margin: 22px 0 0; font-size: 13.5px; color: var(--slate); }
 
