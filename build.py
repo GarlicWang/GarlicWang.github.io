@@ -90,6 +90,25 @@ def figure_html(e, href):
     return f'<a class="pub-fig pub-fig-filled" href="{esc(href)}" tabindex="-1" aria-hidden="true">{media}</a>'
 
 
+def bibtex(e):
+    """Clean citation for the BibTeX button, or "" when there is nothing to cite yet."""
+    where = None
+    for field in ("journal", "booktitle"):
+        if e.get(field):
+            where = (field, e[field])
+    if not where and e.get("arxiv"):
+        where = ("journal", "arXiv preprint arXiv:" + e["arxiv"].rsplit("/", 1)[-1])
+    if not where and e.get("biorxiv"):
+        where = ("journal", "bioRxiv")
+    if not where:
+        return ""
+    kind = "inproceedings" if where[0] == "booktitle" else "article"
+    rows = [("title", e["title"]), ("author", e["author"].replace("*", "")), where, ("year", e["year"])]
+    width = max(len(k) for k, _ in rows)
+    body = ",\n".join(f"  {k.ljust(width)} = {{{v}}}" for k, v in rows)
+    return f"@{kind}{{{e['key']},\n{body}\n}}"
+
+
 def render_pub(e, selected):
     links = [(k, link_href(k, e[k])) for k in LINKS if e.get(k)]
     href = links[0][1] if links else ""
@@ -109,13 +128,18 @@ def render_pub(e, selected):
     if e.get("status") or not e.get("venue"):
         badge += f'<span class="venue venue-pending">{esc(e.get("status", "Preprint"))}</span>'
     link_html = "".join(f'<a href="{esc(h)}">{LINK_LABELS[k]}</a>' for k, h in links)
+    cite = bibtex(e)
+    cite_html = ""
+    if cite:
+        link_html += '<button type="button" class="bib-btn" aria-expanded="false">BibTeX</button>'
+        cite_html = f'\n    <pre class="bib" hidden>{esc(cite)}</pre>'
     summary = f'\n    <p class="pub-sum">{esc(e["summary"])}</p>' if selected and e.get("summary") else ""
     figure = f"\n  {figure_html(e, href)}" if selected else ""
     card = (f'<article class="pub{"" if selected else " pub-plain"}" id="{esc(e["key"])}">{figure}\n'
             f'  <div class="pub-body">\n'
             f'    <h3>{title}</h3>\n'
             f'    <p class="pub-authors">{", ".join(authors)}</p>\n'
-            f'    <p class="pub-meta">{badge}<span class="pub-links">{link_html}</span></p>{summary}\n'
+            f'    <p class="pub-meta">{badge}<span class="pub-links">{link_html}</span></p>{cite_html}{summary}\n'
             f'  </div>\n'
             f'</article>')
     return card, star
