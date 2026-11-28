@@ -68,7 +68,7 @@ p { margin: 0 0 14px; max-width: 640px; }
 .lead { font-size: 19px; line-height: 1.5; max-width: 680px; }
 
 .dated li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 20px; padding: 7px 0; }
-.dated time { color: var(--slate); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.dated time, .dated .label { color: var(--slate); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
 .dated.wide li { grid-template-columns: 116px minmax(0, 1fr); }
 
 /* -------------------------------------------------------- publications */
@@ -243,13 +243,17 @@ footer p { margin: 0; }
       <h2>Background</h2>
       <h3 class="sub">Education</h3>
       <ul class="dated wide">
-        <li><time>2024 – now</time><span><strong>University of Illinois Urbana-Champaign</strong><br>Ph.D. in Electrical &amp; Computer Engineering, advised by Prof. Olgica Milenkovic</span></li>
+        <li><time>2024 – now</time><span><strong>University of Illinois Urbana-Champaign</strong><br>Ph.D. in Electrical &amp; Computer Engineering</span></li>
         <li><time>2019 – 2024</time><span><strong>National Taiwan University</strong><br>B.S. in Electrical Engineering</span></li>
       </ul>
       <h3 class="sub">Teaching</h3>
       <ul class="dated wide">
         <li><time>Fall 2026</time><span>Teaching assistant, ECE 110: Introduction to Electronics, UIUC</span></li>
         <li><time>Fall 2025</time><span>Teaching assistant, ECE 313: Probability with Engineering Applications, UIUC</span></li>
+      </ul>
+      <h3 class="sub">Service</h3>
+      <ul class="dated wide">
+        <li><span class="label">Reviewer</span><span>KDD 2026, ICLR 2026</span></li>
       </ul>
     </section>
 
