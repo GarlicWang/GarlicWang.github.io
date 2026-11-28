@@ -27,13 +27,17 @@
   --indigo: #3A41A3;
   --teal: #1E8C8A;
   --saffron: #E8A320;
+  --bg: #FFFFFF;
+  --badge-bg: #ECEDF8;
+  --badge-ink: #3A41A3;
+  --photo: none;
   --display: "Bricolage Grotesque", "IBM Plex Sans", system-ui, sans-serif;
   --text: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--text); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--text); }
 img, svg, video { display: block; max-width: 100%; height: auto; }
 a { color: var(--indigo); text-decoration: none; }
 a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
@@ -41,14 +45,14 @@ a:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-und
 strong { font-weight: 600; }
 ul { list-style: none; margin: 0; padding: 0; }
 
-.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 5; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; z-index: 5; }
 .skip:focus { left: 8px; }
 
 .page { max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px; display: grid; grid-template-columns: 248px minmax(0, 1fr); column-gap: 72px; align-items: start; }
 
 /* ------------------------------------------------------------- sidebar */
 .side { position: sticky; top: 40px; }
-.portrait { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
+.portrait { filter: var(--photo); width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; }
 .side h1 { font: 600 30px/1.1 var(--display); letter-spacing: -0.02em; margin: 22px 0 10px; }
 .role { margin: 0; color: var(--slate); font-size: 14.5px; line-height: 1.5; }
 .contact { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
@@ -88,9 +92,13 @@ p { margin: 0 0 14px; max-width: 640px; }
 .pub-authors strong { color: var(--ink); }
 .eq { color: var(--saffron); font-weight: 600; }
 .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; font-size: 14px; }
-.venue { font-weight: 600; font-size: 13px; line-height: 1; color: var(--indigo); background: #ECEDF8; border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
+.venue { font-weight: 600; font-size: 13px; line-height: 1; color: var(--badge-ink); background: var(--badge-bg); border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
 .venue-pending { color: var(--slate); background: var(--wash); font-weight: 500; }
 .pub-links { display: inline-flex; gap: 14px; font-weight: 500; margin-left: 6px; }
+.bib-btn { font: inherit; color: var(--indigo); background: none; border: 0; padding: 0; cursor: pointer; }
+.bib-btn:hover { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.bib { font: 12.5px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--wash); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin: 2px 0 12px; overflow-x: auto; white-space: pre; }
+.pub-plain .bib { margin: 10px 0 0; }
 .pub-sum { font-size: 14.5px; line-height: 1.55; margin: 0; }
 .pub-note { margin: 22px 0 0; font-size: 13.5px; color: var(--slate); }
 
@@ -174,7 +182,13 @@ footer p { margin: 0; }
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2610.10054">Transition Path Sampling Using Koopman Operators and Exit-Time Optimal Control</a></h3>
     <p class="pub-authors">Boya Hou<span class="eq">*</span>, <strong>Yu-Hsiang Wang</strong><span class="eq">*</span>, Siddharth Ambekar, Maxim Raginsky, Olgica Milenkovic</p>
-    <p class="pub-meta"><span class="venue">NeurIPS 2026 DynaFront Workshop</span><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.10054">arXiv</a></span></p>
+    <p class="pub-meta"><span class="venue">NeurIPS 2026 DynaFront Workshop</span><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2610.10054">arXiv</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{hou2026koopmantps,
+  title   = {Transition Path Sampling Using Koopman Operators and Exit-Time Optimal Control},
+  author  = {Boya Hou and Yu-Hsiang Wang and Siddharth Ambekar and Maxim Raginsky and Olgica Milenkovic},
+  journal = {arXiv preprint arXiv:2610.10054},
+  year    = {2026}
+}</pre>
     <p class="pub-sum">Casts transition path sampling as exit-time stochastic optimal control with Koopman operators, so a single learned spectral object samples transitions between all pairs of metastable states.</p>
   </div>
 </article>
@@ -183,17 +197,29 @@ footer p { margin: 0; }
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2510.11839">WaveletDiff: Multilevel Wavelet Diffusion For Time Series Generation</a></h3>
     <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Olgica Milenkovic</p>
-    <p class="pub-meta"><span class="venue">TMLR 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2510.11839">arXiv</a><a href="https://github.com/GarlicWang/WaveletDiff/">Code</a></span></p>
+    <p class="pub-meta"><span class="venue">TMLR 2026</span><span class="pub-links"><a href="https://arxiv.org/abs/2510.11839">arXiv</a><a href="https://github.com/GarlicWang/WaveletDiff/">Code</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{wang2025waveletdiff,
+  title   = {WaveletDiff: Multilevel Wavelet Diffusion For Time Series Generation},
+  author  = {Yu-Hsiang Wang and Olgica Milenkovic},
+  journal = {Transactions on Machine Learning Research},
+  year    = {2026}
+}</pre>
     <p class="pub-sum">A multiresolution diffusion model that generates time series directly in the wavelet domain.</p>
   </div>
 </article>
 <article class="pub" id="niu2025dmol">
   <a class="pub-fig pub-fig-filled" href="https://arxiv.org/abs/2504.06312" tabindex="-1" aria-hidden="true"><img src="assets/pubs/dmol.png" alt="Figure from DMol" loading="lazy"></a>
   <div class="pub-body">
-    <h3><a href="https://arxiv.org/abs/2504.06312">DMol: A Schedule-Driven Diffusion Model for Highly Efficient and Versatile Molecule Generation</a></h3>
+    <h3><a href="https://arxiv.org/abs/2504.06312">DMol: A Highly Efficient and Chemical Motif-Preserving Molecule Generation Platform</a></h3>
     <p class="pub-authors">Peizhi Niu, <strong>Yu-Hsiang Wang</strong>, Vishal Rana, Chetan Rupakheti, Abhishek Pandey, Olgica Milenkovic</p>
-    <p class="pub-meta"><span class="venue">NeurIPS 2025</span><span class="pub-links"><a href="https://arxiv.org/abs/2504.06312">arXiv</a><a href="https://github.com/liekon/Discrete-Graph-Generation">Code</a></span></p>
-    <p class="pub-sum">A schedule-driven graph diffusion model for efficient and versatile molecule generation.</p>
+    <p class="pub-meta"><span class="venue">NeurIPS 2025</span><span class="pub-links"><a href="https://arxiv.org/abs/2504.06312">arXiv</a><a href="https://github.com/liekon/Discrete-Graph-Generation">Code</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@inproceedings{niu2025dmol,
+  title     = {DMol: A Highly Efficient and Chemical Motif-Preserving Molecule Generation Platform},
+  author    = {Peizhi Niu and Yu-Hsiang Wang and Vishal Rana and Chetan Rupakheti and Abhishek Pandey and Olgica Milenkovic},
+  booktitle = {Advances in Neural Information Processing Systems},
+  year      = {2025}
+}</pre>
+    <p class="pub-sum">A graph diffusion model for small-molecule generation that needs about ten times fewer diffusion steps and preserves chemical motifs.</p>
   </div>
 </article>
 <article class="pub" id="wang2024clue">
@@ -201,7 +227,13 @@ footer p { margin: 0; }
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2409.03021">CLUE: Concept-Level Uncertainty Estimation for Large Language Models</a></h3>
     <p class="pub-authors"><strong>Yu-Hsiang Wang</strong>, Andrew Bai, Che-Ping Tsai, Cho-Jui Hsieh</p>
-    <p class="pub-meta"><span class="venue">NeurIPS 2024 SFLLM Workshop</span><span class="pub-links"><a href="https://arxiv.org/abs/2409.03021">arXiv</a></span></p>
+    <p class="pub-meta"><span class="venue">NeurIPS 2024 SFLLM Workshop</span><span class="pub-links"><a href="https://arxiv.org/abs/2409.03021">arXiv</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{wang2024clue,
+  title   = {CLUE: Concept-Level Uncertainty Estimation for Large Language Models},
+  author  = {Yu-Hsiang Wang and Andrew Bai and Che-Ping Tsai and Cho-Jui Hsieh},
+  journal = {arXiv preprint arXiv:2409.03021},
+  year    = {2024}
+}</pre>
     <p class="pub-sum">Estimates the uncertainty of a language model&#x27;s output at the level of individual concepts instead of whole sequences.</p>
   </div>
 </article>
@@ -217,21 +249,39 @@ footer p { margin: 0; }
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2608.13800">Stochastic Control Policies for Robust Molecular Transition Path Sampling</a></h3>
     <p class="pub-authors">Jingqian Liu, <strong>Yu-Hsiang Wang</strong>, Yanru Qu, Ge Liu</p>
-    <p class="pub-meta"><span class="venue">NeurIPS 2026 DynaFront Workshop</span><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2608.13800">arXiv</a></span></p>
+    <p class="pub-meta"><span class="venue">NeurIPS 2026 DynaFront Workshop</span><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://arxiv.org/abs/2608.13800">arXiv</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{liu2026lastps,
+  title   = {Stochastic Control Policies for Robust Molecular Transition Path Sampling},
+  author  = {Jingqian Liu and Yu-Hsiang Wang and Yanru Qu and Ge Liu},
+  journal = {arXiv preprint arXiv:2608.13800},
+  year    = {2026}
+}</pre>
   </div>
 </article>
 <article class="pub pub-plain" id="nguyen2026abl">
   <div class="pub-body">
     <h3><a href="https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1">Subtyping Abl Kinase Inhibitor Binding Modes with Machine-Learning-Enabled Super Resolution Single-Molecule Nanopore Tweezers</a></h3>
     <p class="pub-authors">Ly Nguyen, <strong>Yu-Hsiang Wang</strong>, Joshua Foster, David DeCoeur, Lan Nguyen, Bryant Wu, Olgica Milenkovic, Min Chen</p>
-    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1">bioRxiv</a></span></p>
+    <p class="pub-meta"><span class="venue venue-pending">Under review</span><span class="pub-links"><a href="https://www.biorxiv.org/content/10.64898/2026.08.27.747610v1">bioRxiv</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{nguyen2026abl,
+  title   = {Subtyping Abl Kinase Inhibitor Binding Modes with Machine-Learning-Enabled Super Resolution Single-Molecule Nanopore Tweezers},
+  author  = {Ly Nguyen and Yu-Hsiang Wang and Joshua Foster and David DeCoeur and Lan Nguyen and Bryant Wu and Olgica Milenkovic and Min Chen},
+  journal = {bioRxiv},
+  year    = {2026}
+}</pre>
   </div>
 </article>
 <article class="pub pub-plain" id="hong2025thegau">
   <div class="pub-body">
     <h3><a href="https://arxiv.org/abs/2512.10589">THeGAU: Type-Aware Heterogeneous Graph Autoencoder and Augmentation</a></h3>
     <p class="pub-authors">Ming-Yi Hong, Miao-Chen Chiang, Youchen Teng, <strong>Yu-Hsiang Wang</strong>, Chih-Yu Wang, Che Lin</p>
-    <p class="pub-meta"><span class="venue venue-pending">Preprint</span><span class="pub-links"><a href="https://arxiv.org/abs/2512.10589">arXiv</a></span></p>
+    <p class="pub-meta"><span class="venue venue-pending">Preprint</span><span class="pub-links"><a href="https://arxiv.org/abs/2512.10589">arXiv</a><button type="button" class="bib-btn" aria-expanded="false">BibTeX</button></span></p>
+    <pre class="bib" hidden>@article{hong2025thegau,
+  title   = {THeGAU: Type-Aware Heterogeneous Graph Autoencoder and Augmentation},
+  author  = {Ming-Yi Hong and Miao-Chen Chiang and Youchen Teng and Yu-Hsiang Wang and Chih-Yu Wang and Che Lin},
+  journal = {arXiv preprint arXiv:2512.10589},
+  year    = {2025}
+}</pre>
   </div>
 </article>
 </div>
@@ -271,6 +321,20 @@ footer p { margin: 0; }
     mail.href = "mailto:" + addr;
     mail.textContent = addr;
   }
+
+  // BibTeX buttons: show the citation under the paper and copy it to the clipboard.
+  document.querySelectorAll(".bib-btn").forEach(function (button) {
+    var box = button.closest(".pub-body").querySelector(".bib");
+    button.addEventListener("click", function () {
+      box.hidden = !box.hidden;
+      button.setAttribute("aria-expanded", String(!box.hidden));
+      if (box.hidden || !navigator.clipboard) return;
+      navigator.clipboard.writeText(box.textContent).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = "BibTeX"; }, 1600);
+      }, function () {});
+    });
+  });
 })();
 
 </script>
