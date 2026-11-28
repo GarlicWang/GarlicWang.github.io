@@ -53,7 +53,7 @@ p { margin: 0 0 14px; max-width: 640px; }
 .lead { font-size: 19px; line-height: 1.5; max-width: 680px; }
 
 .dated li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 20px; padding: 7px 0; }
-.dated time { color: var(--slate); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+.dated time, .dated .label { color: var(--slate); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
 .dated.wide li { grid-template-columns: 116px minmax(0, 1fr); }
 
 /* -------------------------------------------------------- publications */
