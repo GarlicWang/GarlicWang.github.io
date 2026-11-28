@@ -29,7 +29,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 5; }
 .skip:focus { left: 8px; }
 
-.page { max-width: 1140px; margin: 0 auto; padding: 56px 32px 40px; display: grid; grid-template-columns: 248px minmax(0, 1fr); column-gap: 72px; align-items: start; }
+.page { max-width: 1240px; margin: 0 auto; padding: 56px 32px 40px; display: grid; grid-template-columns: 248px minmax(0, 1fr); column-gap: 72px; align-items: start; }
 
 /* ------------------------------------------------------------- sidebar */
 .side { position: sticky; top: 40px; }
@@ -43,7 +43,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .toc a:hover { color: var(--indigo); }
 
 /* ---------------------------------------------------------------- main */
-main { max-width: 760px; }
+main { max-width: 860px; }
 section { margin-top: 56px; }
 main > section:first-child { margin-top: 0; }
 h2 { font: 600 24px/1.2 var(--display); letter-spacing: -0.015em; margin: 0 0 18px; }
@@ -57,7 +57,7 @@ p { margin: 0 0 14px; max-width: 640px; }
 .dated.wide li { grid-template-columns: 116px minmax(0, 1fr); }
 
 /* -------------------------------------------------------- publications */
-.pub { display: grid; grid-template-columns: 216px minmax(0, 1fr); column-gap: 24px; align-items: start; }
+.pub { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 28px; align-items: start; }
 .pub + .pub { margin-top: 30px; }
 .pub-plain { grid-template-columns: 1fr; }
 .pub-plain + .pub-plain { margin-top: 22px; }
@@ -83,7 +83,7 @@ footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--line);
 footer p { margin: 0; }
 
 /* -------------------------------------------------------------- narrow */
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .page { grid-template-columns: 1fr; padding: 28px 20px 32px; }
   .side { position: static; display: grid; grid-template-columns: 104px minmax(0, 1fr); column-gap: 18px; align-items: center; margin-bottom: 28px; }
   .side h1 { font-size: 26px; margin: 0 0 6px; }
@@ -92,7 +92,7 @@ footer p { margin: 0; }
   .toc { display: none; }
   section { margin-top: 44px; }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   .lead { font-size: 17.5px; }
   .pub { grid-template-columns: 1fr; row-gap: 14px; }
   .pub + .pub { margin-top: 38px; }
