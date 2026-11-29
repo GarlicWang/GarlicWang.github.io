@@ -155,6 +155,8 @@ def main():
     if left:
         sys.exit(f"template.html: unfilled placeholders {left}")
     if inline:
+        # the shareable preview file should not count as a visit
+        page = re.sub(r"(?s)<!-- analytics:start -->.*?<!-- analytics:end -->\n?", "", page)
         page = re.sub(r'(src=|url\()(["\']?)(assets/[^"\')]+\.(?:woff2|jpg|png|svg|gif))',
                       lambda m: m.group(1) + m.group(2) + data_uri(m.group(3)), page)
     out = "preview.html" if inline else "index.html"

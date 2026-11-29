@@ -30,4 +30,6 @@ Do not edit `index.html` by hand; it is overwritten by the build.
 
 Then commit and push.
 
+Visit statistics: https://garlicwang.goatcounter.com (GoatCounter; the script line is at the bottom of `template.html`).
+
 Fonts: Bricolage Grotesque and IBM Plex Sans, both under the SIL Open Font License.
